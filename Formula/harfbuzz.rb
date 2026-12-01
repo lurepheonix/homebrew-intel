@@ -9,7 +9,7 @@ class Harfbuzz < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/harfbuzz-15.2.0"
-    sha256 cellar: :any, sequoia: "250af75c0fd749f49595ca955cb55ec6211bce977dd998dd769f0d7ec57a1aea"
+    sha256 cellar: :any, sequoia: "205adb4ce0a041000723a0a6a869592cebe214f88acb24df7102704bcbb5f6f6"
   end
 
   # brew-bottle-farm: qualify intra-queue deps to the farm-bottled copies

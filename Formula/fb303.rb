@@ -1,15 +1,15 @@
 class Fb303 < Formula
   desc "Thrift functions for querying information from a service"
-  homepage "https://github.com/facebook/fb303"
-  url "https://github.com/facebook/fb303/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "1cd7202240e7cca34db5c57d20d8a3fffc13c99452b475fbf1d72bf5274dbaf9"
+  homepage "https://github.com/meta/fb303"
+  url "https://github.com/meta/fb303/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "05b0e206c6774c9c90962a9c8e8e4d4e820a0025fccd8bbca3d6dce0e53b186f"
   license "Apache-2.0"
   compatibility_version 1
-  head "https://github.com/facebook/fb303.git", branch: "main"
+  head "https://github.com/meta/fb303.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/fb303-2026.10.26.00"
-    sha256 cellar: :any, sequoia: "d2b86238af2a2f0e6d6bda5235873c88476587de04ae6678e817331342aa7f5b"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/fb303-2026.11.30.00"
+    sha256 cellar: :any, sequoia: "0cd35d150b0b025427cae943f0c6d6d6e71a2195709545f908f1960a3892be40"
   end
 
   depends_on "lurepheonix/intel/cmake" => [:build, :test]
@@ -20,6 +20,8 @@ class Fb303 < Formula
   depends_on "lurepheonix/intel/folly"
   depends_on "lurepheonix/intel/gflags"
   depends_on "lurepheonix/intel/glog"
+
+  deny_network_access!
 
   def install
     shared_args = ["-DBUILD_SHARED_LIBS=ON", "-DCMAKE_INSTALL_RPATH=#{rpath}"]
@@ -63,8 +65,7 @@ class Fb303 < Formula
       ENV.append_to_cflags "-march=#{Hardware.oldest_cpu}" if Hardware::CPU.intel?
     end
 
-    openssl = folly.deps.find { |dep| dep.name.start_with?("openssl@") }
-    ENV.append_path "CMAKE_PREFIX_PATH", formula_opt_prefix(openssl.name)
+    ENV.append_path "CMAKE_PREFIX_PATH", folly.dep("openssl").opt_prefix
 
     args = OS.mac? ? [] : ["-DCMAKE_BUILD_RPATH=#{lib};#{HOMEBREW_PREFIX}/lib"]
     system "cmake", "-S", ".", "-B", ".", *args, *std_cmake_args

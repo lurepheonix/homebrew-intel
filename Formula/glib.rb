@@ -3,8 +3,8 @@ class Glib < Formula
 
   desc "Core application library for C"
   homepage "https://docs.gtk.org/glib/"
-  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz"
-  sha256 "93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396"
+  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz"
+  sha256 "edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -17,8 +17,8 @@ class Glib < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/glib-2.90.1"
-    sha256 sequoia: "44001c681b93c84a156eff1aedc6b2832380ac6b6d10b00dec2af476010a527e"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/glib-2.90.2"
+    sha256 sequoia: "9e07d5afeed5341621656b9b68fb4452ed9de9edba09988ca237f5b154b1f0f6"
   end
 
   depends_on "lurepheonix/intel/bison" => :build # for gobject-introspection

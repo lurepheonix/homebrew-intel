@@ -5,7 +5,7 @@ class SourceHighlight < Formula
   mirror "https://ftp.gnu.org/gnu/src-highlite/source-highlight-3.1.9.tar.gz"
   sha256 "3a7fd28378cb5416f8de2c9e77196ec915145d44e30ff4e0ee8beb3fe6211c91"
   license "GPL-3.0-or-later"
-  revision 6
+  revision 7
   compatibility_version 1
 
   livecheck do
@@ -15,10 +15,10 @@ class SourceHighlight < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/source-highlight-3.1.9"
-    sha256 sequoia: "38a6ea8f767923b6dacad1c90a007947a7d242fdf5eb1307ba375d9dab927836"
+    sha256 sequoia: "e049711c3726060b09e0a1e5c433364b76f7151e36d1279095d615674a453b96"
   end
 
-  depends_on "lurepheonix/intel/boost"
+  depends_on "lurepheonix/intel/boost" => :no_linkage
 
   # Fix -flat_namespace being used on Big Sur and later.
   patch do
@@ -26,11 +26,13 @@ class SourceHighlight < Formula
     type :unofficial
   end
 
+  deny_network_access!
+
   def install
     ENV.cxx11
-    system "./configure", "--disable-dependency-tracking",
-                          "--prefix=#{prefix}",
-                          "--with-boost=#{formula_opt_prefix("boost")}"
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac? # strip boost linkage
+
+    system "./configure", "--with-boost=#{formula_opt_prefix("boost")}", *std_configure_args
     system "make", "install"
 
     bash_completion.install "completion/source-highlight"

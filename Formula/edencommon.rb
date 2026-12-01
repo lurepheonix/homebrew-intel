@@ -1,15 +1,15 @@
 class Edencommon < Formula
   desc "Shared library for Watchman and Eden projects"
   homepage "https://github.com/facebookexperimental/edencommon"
-  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "08f5597c7ddbc79b6fca13bf97cf6f8ef4695a7ac6bc9d50c67cb8a435600d9a"
+  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "92aa3168b95c4cdc588c22e5b37f5566e92c77616e38d5047d31b1ba5895c6a2"
   license "MIT"
   compatibility_version 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/edencommon-2026.10.26.00"
-    sha256 cellar: :any, sequoia: "cd1b8dd078c452abf8b2ea09c5db971dc23b1ff4f445d6001912a9a9010c1da5"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/edencommon-2026.11.30.00"
+    sha256 cellar: :any, sequoia: "c30605cfff7d050b51f2bbad205e53bfdc357bda52659de2fb81ad61d0ffc36d"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build
@@ -23,6 +23,8 @@ class Edencommon < Formula
   depends_on "lurepheonix/intel/fb303"
   depends_on "lurepheonix/intel/fmt"
   depends_on "lurepheonix/intel/folly"
+
+  deny_network_access!
 
   def install
     # Fix "Process terminated due to timeout" by allowing a longer timeout.

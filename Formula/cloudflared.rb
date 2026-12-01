@@ -1,14 +1,14 @@
 class Cloudflared < Formula
   desc "Cloudflare Tunnel client (formerly Argo Tunnel)"
   homepage "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"
-  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.11.1.tar.gz"
-  sha256 "d72ba7465d392a7c82be85e9417c0c923aa69e7c6dbc9baaeb42bb49a8f0572d"
+  url "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.11.2.tar.gz"
+  sha256 "e135894809a639d248f46636088ea8b659ed4d063be4873a541b2d9c2de36790"
   license "Apache-2.0"
   head "https://github.com/cloudflare/cloudflared.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/cloudflared-2026.11.1"
-    sha256 cellar: :any_skip_relocation, sequoia: "4a58933ce5aa9f574d46daac7f8e5dcf58059fb694381e6db009ac7ca893a36f"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/cloudflared-2026.11.2"
+    sha256 cellar: :any_skip_relocation, sequoia: "6b7fa597d5d5ad683c055e1e7d8ccb19b56f8f0d406664c26d6fce3efdb67238"
   end
 
   # brew-bottle-farm: external go 1.27.4 (build-deps.conf). Requires toolchain go on PATH.

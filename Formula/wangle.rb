@@ -1,20 +1,19 @@
 class Wangle < Formula
   desc "Modular, composable client/server abstractions framework"
-  homepage "https://github.com/facebook/wangle"
-  url "https://github.com/facebook/wangle/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "5c482135fbea0ca6359c2093f1b725e5abfbed205fa59cecb0ed2fb9234cfbf3"
+  homepage "https://github.com/meta/wangle"
+  url "https://github.com/meta/wangle/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "ff5bbf55038a84c276a9784bf93885b405fe57eccf006cc4d9a0e2ca6216056d"
   license "Apache-2.0"
   compatibility_version 1
-  head "https://github.com/facebook/wangle.git", branch: "main"
+  head "https://github.com/meta/wangle.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/wangle-2026.10.26.00"
-    sha256 cellar: :any, sequoia: "da463deca38c6862460d715627f0a329eb28da219e303cf930c0040da1105139"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/wangle-2026.11.30.00"
+    sha256 cellar: :any, sequoia: "f0c78bc1645dd90745c81a56d97c09f8eee18a87618a6ce650a987f204488072"
   end
 
   depends_on "lurepheonix/intel/cmake" => [:build, :test]
   depends_on "lurepheonix/intel/libevent" => :build
-  depends_on "lurepheonix/intel/double-conversion"
   depends_on "lurepheonix/intel/fizz"
   depends_on "lurepheonix/intel/fmt"
   depends_on "lurepheonix/intel/folly"
@@ -59,9 +58,10 @@ class Wangle < Formula
     CMAKE
 
     ENV.delete "CPATH"
+    openssl_prefix = dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build", "-DCMAKE_MODULE_PATH=#{testpath}/cmake",
                     "-DCMAKE_BUILD_RPATH=#{HOMEBREW_PREFIX}/lib",
-                    "-DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}", "-Wno-author"
+                    "-DOPENSSL_ROOT_DIR=#{openssl_prefix}", "-Wno-author"
     system "cmake", "--build", "build"
 
     port = free_port

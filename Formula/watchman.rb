@@ -2,15 +2,15 @@ class Watchman < Formula
   include Language::Python::Shebang
 
   desc "Watch files and take action when they change"
-  homepage "https://facebook.github.io/watchman/"
-  url "https://github.com/facebook/watchman/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "cb0ec3a700412f7ea83b4853783a51738cf7bfc3cbac30d324a14f603f83ce9d"
+  homepage "https://meta.github.io/watchman/"
+  url "https://github.com/meta/watchman/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "d0be46e5ee247dffe69422cfa39dc0dd02302d99c0fcde844b5568886adfcf2e"
   license "MIT"
-  head "https://github.com/facebook/watchman.git", branch: "main"
+  head "https://github.com/meta/watchman.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/watchman-2026.10.26.00"
-    sha256 cellar: :any, sequoia: "7f3eb790df50b863748754c60d16651650096bc26e74e19b230ec805c61dde70"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/watchman-2026.11.30.00"
+    sha256 cellar: :any, sequoia: "e0e9cfc42df13147ecd5bd98381451669f8d4aa751292bed96ed155ff6c9092c"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build
@@ -22,7 +22,7 @@ class Watchman < Formula
   depends_on "lurepheonix/intel/openssl@4" => :build
   depends_on "lurepheonix/intel/pkgconf" => :build
   depends_on "lurepheonix/intel/python-setuptools" => :build
-  # brew-bottle-farm: external rustup 1.99.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
   depends_on "lurepheonix/intel/edencommon"
@@ -38,17 +38,14 @@ class Watchman < Formula
   depends_on "lurepheonix/intel/python@3.15"
 
   on_linux do
-    depends_on "lurepheonix/intel/boost"
     depends_on "libunwind"
     depends_on "lurepheonix/intel/openssl@4"
   end
 
-  # fmt 12.2 dropped fmt::format from <fmt/core.h>; include <fmt/format.h> where used.
-  patch do
-    url "https://github.com/facebook/watchman/commit/21e10ae9596a81ac95795ee0915f4308a9c34603.patch?full_index=1"
-    sha256 "be595623d5a520de9e1820f1388ebbdf3ef9ff5d665a33c0231fdba36b5d0dbb"
-    type :unofficial
-    resolves "https://github.com/facebook/watchman/pull/1348"
+  deny_network_access!
+
+  def fetch
+    system "cargo", "vendor", "--manifest-path", "watchman/cli/Cargo.toml"
   end
 
   def install
@@ -60,29 +57,30 @@ class Watchman < Formula
     # stale CLT CPATH — it injects CLT C headers ahead of libc++ and breaks
     # header search order (same class as the mist-cli SDKROOT/CPATH scrub).
     ENV.delete "CPATH"
-    # Drop the `GlobPath` C++ type as its GPL-2.0 header is not mirrored to this repository
-    # https://github.com/facebook/watchman/issues/1355
-    inreplace "eden/fs/service/eden.thrift" do |s|
-      s.gsub! 'cpp_include "eden/fs/utils/GlobPath.h"', ""
-      s.gsub! '@cpp.Adapter{name = "::facebook::eden::GlobPathAdapter"}', ""
+    ENV["RUST_VENDORED_CRATES_DIR"] = buildpath/"vendor"
+
+    # Match the F14 ABI in bottled Folly instead of compiling for the host CPU.
+    if OS.linux? && Tab.for_formula(Formula["lurepheonix/intel/folly"]).built_as_bottle
+      ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
     end
-    inreplace "watchman/watcher/eden.cpp", "std::move(name).intoFbString()", "std::move(name)"
 
     # NOTE: Setting `BUILD_SHARED_LIBS=ON` will generate DSOs for Eden libraries.
     #       These libraries are not part of any install targets and have the wrong
     #       RPATHs configured, so will need to be installed and relocated manually
     #       if they are built as shared libraries. They're not used by any other
     #       formulae, so let's link them statically instead. This is done by default.
+    build_user = tap&.user || "Homebrew"
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       -DENABLE_EDEN_SUPPORT=ON
       # brew-bottle-farm: pin the build-time interpreter to the farm shim
       # (bare `python3` resolves via builder PATH — nondeterministic).
       -DPython3_EXECUTABLE=#{Formula["lurepheonix/intel/python@3.15"].opt_bin}/python3.15
       -DWATCHMAN_VERSION_OVERRIDE=#{version}
-      -DWATCHMAN_BUILDINFO_OVERRIDE=#{tap&.user || "Homebrew"}
+      -DWATCHMAN_BUILDINFO_OVERRIDE=#{build_user}
       -DWATCHMAN_USE_XDG_STATE_HOME=ON
       -DCMAKE_CXX_STANDARD=20
-      -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
+      -DOPENSSL_ROOT_DIR=#{openssl_prefix}
     ]
     # Avoid overlinking with libsodium and mvfst
     args << "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip_dylibs" if OS.mac?

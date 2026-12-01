@@ -17,7 +17,7 @@ class Pango < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/pango-1.58.2"
-    sha256 cellar: :any, sequoia: "cd6d6fff934d8d7d5adacf70328b477480c4712a9ab9343ba05ff77bdfd0c921"
+    sha256 cellar: :any, sequoia: "ce1c49ee56c49d9aec00d8c2fabb5197482bdcd14fb076354fe4b9bddc1d4d3c"
   end
 
   # brew-bottle-farm: qualify intra-queue deps to the farm-bottled copies

@@ -1,20 +1,19 @@
 class Mvfst < Formula
   desc "QUIC transport protocol implementation"
-  homepage "https://github.com/facebook/mvfst"
-  url "https://github.com/facebook/mvfst/archive/refs/tags/v2026.10.26.00.tar.gz"
-  sha256 "7b2f2a84a5df3689d29a2c3c482b508e1d26251d568e9faf0ced22fb113e6dcd"
+  homepage "https://github.com/meta/mvfst"
+  url "https://github.com/meta/mvfst/archive/refs/tags/v2026.11.30.00.tar.gz"
+  sha256 "e1aa972ad6486bf0c47331b0819df6ff04e7366c657e99e082d48936db0a16c5"
   license "MIT"
   compatibility_version 1
-  head "https://github.com/facebook/mvfst.git", branch: "main"
+  head "https://github.com/meta/mvfst.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/mvfst-2026.10.26.00"
-    sha256 cellar: :any, sequoia: "611ac0e04a75690678cfd198d35f7a7a2b017d79466579b6ffd680ee2d7c6cfa"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/mvfst-2026.11.30.00"
+    sha256 cellar: :any, sequoia: "a90f1bf09d3bf2b6bdf7e40262f03f93f116c9859f992576ef53dcee020824f5"
   end
 
   depends_on "lurepheonix/intel/cmake" => [:build, :test]
   depends_on "lurepheonix/intel/googletest" => :test
-  depends_on "lurepheonix/intel/double-conversion"
   depends_on "lurepheonix/intel/fizz"
   depends_on "lurepheonix/intel/fmt"
   depends_on "lurepheonix/intel/folly"
@@ -59,7 +58,7 @@ class Mvfst < Formula
       set_target_properties(echo PROPERTIES BUILD_RPATH "#{lib};#{HOMEBREW_PREFIX}/lib")
     CMAKE
 
-    ENV.append_path "CMAKE_PREFIX_PATH", formula_opt_prefix("openssl@4")
+    ENV.append_path "CMAKE_PREFIX_PATH", dep("openssl").opt_prefix
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
 
