@@ -1,15 +1,15 @@
 class Fizz < Formula
   desc "C++14 implementation of the TLS-1.3 standard"
   homepage "https://github.com/facebookincubator/fizz"
-  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "b36429b5a8e7b6bc17b155c2b5edaf7fdebfb181199a670d7819a2aa214b6958"
+  url "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "38270625d91674ee8b0abca0150152e5732eef9aeb9de6ae04c085bd802b5a8d"
   license "BSD-3-Clause"
   compatibility_version 1
   head "https://github.com/facebookincubator/fizz.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/fizz-2026.11.30.00"
-    sha256 cellar: :any, sequoia: "a08444b9deeae38566103677311170560d264645b80f3851ae7fa327779d5ce9"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/fizz-2026.12.14.00"
+    sha256 cellar: :any, sequoia: "411d903fd483dd654931ca54bd4ee8c66eee79dac5034dd35d4d3f88030dc1a2"
   end
 
   depends_on "lurepheonix/intel/cmake" => [:build, :test]
@@ -25,6 +25,8 @@ class Fizz < Formula
   on_linux do
     depends_on "zlib-ng-compat"
   end
+
+  deny_network_access!
 
   def install
     args = %W[

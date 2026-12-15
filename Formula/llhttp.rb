@@ -1,17 +1,19 @@
 class Llhttp < Formula
   desc "Port of http_parser to llparse"
   homepage "https://llhttp.org/"
-  url "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.4.4.tar.gz"
-  sha256 "5600adb1498f82a9c719b8eb19310021737388e0d92362a6d47be532710d3c96"
+  url "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.5.0.tar.gz"
+  sha256 "956d68fbe263eecd774aadc4e8880fdb380526f712745ab4ee1402d251a3b362"
   license "MIT"
-  compatibility_version 2
+  compatibility_version 3
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/llhttp-9.4.4"
-    sha256 cellar: :any, sequoia: "53a8183922b132c7d8cdc501448a7cf182c3d97921851e96b411766dd402e8c0"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/llhttp-9.5.0"
+    sha256 cellar: :any, sequoia: "434eeeabd9e9f5c858e07bf07b419f33bf0edbfe0dec33aab52717ef81de77fd"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build
+
+  deny_network_access!
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args

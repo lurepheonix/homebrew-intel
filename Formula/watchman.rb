@@ -3,14 +3,14 @@ class Watchman < Formula
 
   desc "Watch files and take action when they change"
   homepage "https://meta.github.io/watchman/"
-  url "https://github.com/meta/watchman/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "d0be46e5ee247dffe69422cfa39dc0dd02302d99c0fcde844b5568886adfcf2e"
+  url "https://github.com/meta/watchman/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "87862fcbfaa9d6861d9b9be59db95ed39425e35c3be718fdbee9864eda19c585"
   license "MIT"
   head "https://github.com/meta/watchman.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/watchman-2026.11.30.00"
-    sha256 cellar: :any, sequoia: "e0e9cfc42df13147ecd5bd98381451669f8d4aa751292bed96ed155ff6c9092c"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/watchman-2026.12.14.00"
+    sha256 cellar: :any, sequoia: "7c834004d4e6c5ac82092d51585f2e9d581ec71475243dffc9da83bc7a4aa3bf"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build
@@ -87,9 +87,11 @@ class Watchman < Formula
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
     # brew-bottle-farm: cap make-level parallelism (see CARGO_BUILD_JOBS
-    # above — full -j8 plus nested cargo exhausts the 16GB guest and spawns
-    # fail with EAGAIN even at -j4/-j2).
-    system "cmake", "--build", "build", "--parallel", "2"
+    # above — full -j8 plus nested cargo exhausts the 16GB guest; the Eden
+    # C++ link plus GEN_PY_EXE repacks fork-fail with EAGAIN even at -j2
+    # (seen live twice at the same repack step, 2026-12-15). Serial is slow
+    # but reliable on the no-swap 8c/16GB guest.
+    system "cmake", "--build", "build", "--parallel", "1"
     system "cmake", "--install", "build"
 
     # brew-bottle-farm: cmake installs straight into prefix

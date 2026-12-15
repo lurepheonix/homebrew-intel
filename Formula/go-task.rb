@@ -1,17 +1,17 @@
 class GoTask < Formula
   desc "Task is a task runner/build tool that aims to be simpler and easier to use"
   homepage "https://taskfile.dev/"
-  url "https://github.com/go-task/task/archive/refs/tags/v3.54.0.tar.gz"
-  sha256 "d9e92770c2c18f135701431d04bb24fb77b5f13464699683892bdfc0b26f2eb8"
+  url "https://github.com/go-task/task/archive/refs/tags/v3.55.0.tar.gz"
+  sha256 "46dd88f70bfb2bb5592a535c3dc59a8f05c7422ef26ccc17b59bef758b16633b"
   license "MIT"
   head "https://github.com/go-task/task.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/go-task-3.54.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "084ecdb89a374bdef4a50c8e96ddf6f55a41181277e99f3ce166a7f1cada9edd"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/go-task-3.55.0"
+    sha256 cellar: :any_skip_relocation, sequoia: "c42a8d6ca5fa1a6c907306bd3544b171388400f120dcd1b3ee405e5e1a4d4ab2"
   end
 
-  # brew-bottle-farm: external go 1.27.3 (build-deps.conf). Requires toolchain go on PATH.
+  # brew-bottle-farm: external go 1.27.4 (build-deps.conf). Requires toolchain go on PATH.
   # depends_on "go" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain go is visible (superenv would scrub PATH)
 

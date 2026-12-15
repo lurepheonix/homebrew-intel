@@ -1,18 +1,18 @@
 class Rclone < Formula
   desc "Rsync for cloud storage"
   homepage "https://rclone.org/"
-  url "https://github.com/rclone/rclone/archive/refs/tags/v1.76.0.tar.gz"
-  sha256 "8cb7e5d576fe9a3aef8b1a0785e2ffc6c1953f8ed109f42000b0b86718f6628b"
+  url "https://github.com/rclone/rclone/archive/refs/tags/v1.76.1.tar.gz"
+  sha256 "5fc4291ed3323bf39ea073b030b02afecf0b016d9e465b66d59f03781877cdaf"
   license "MIT"
   compatibility_version 1
   head "https://github.com/rclone/rclone.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/rclone-1.76.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "49148da0be4cdc2560fe7d9620ab1ca83dba29f5b8951b96a1527a429c207b10"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/rclone-1.76.1"
+    sha256 cellar: :any_skip_relocation, sequoia: "4428018b112f8b8ed9d1a28eb667525d79966bc23aa0b5f26328b7b57140aa90"
   end
 
-  # brew-bottle-farm: external go 1.27.3 (build-deps.conf). Requires toolchain go on PATH.
+  # brew-bottle-farm: external go 1.27.4 (build-deps.conf). Requires toolchain go on PATH.
   # depends_on "go" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain go is visible (superenv would scrub PATH)
 

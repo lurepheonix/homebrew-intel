@@ -1,16 +1,16 @@
 class Zoxide < Formula
   desc "Shell extension to navigate your filesystem faster"
   homepage "https://github.com/ajeetdsouza/zoxide"
-  url "https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "4fcd4272b013a10b637dbcc299c58a9924b94470a9042677ca1a204cc2e9150e"
+  url "https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/zoxide-0.10.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "da5a40c23b2ee6c8a42b5a0c1250ee4ea8ff42d5db6f1a126c561b6c3877f381"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/zoxide-0.11.0"
+    sha256 cellar: :any_skip_relocation, sequoia: "0d6491bcbf7506ed3d16094d25961efccd18207514a5fc0222632a030fba1ee0"
   end
 
-  # brew-bottle-farm: external rustup 1.99.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
 

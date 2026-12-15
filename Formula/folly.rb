@@ -1,15 +1,15 @@
 class Folly < Formula
   desc "Collection of reusable C++ library artifacts developed at Facebook"
   homepage "https://github.com/meta/folly"
-  url "https://github.com/meta/folly/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "38b3f75741595be23eb136e88bd888ada29efa860c94927e1b3d43514b9706f3"
+  url "https://github.com/meta/folly/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "87cf12bf04802351507e9da47633d14dc9bbca6c0bd293c7742d2d730543f6ee"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/meta/folly.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/folly-2026.11.30.00"
-    sha256 cellar: :any, sequoia: "11aa555fd0ed9308bbc0241cf76e8ef3c70c5e6f22338cefd8c09b80682837b5"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/folly-2026.12.14.00"
+    sha256 cellar: :any, sequoia: "1281adbb8bb0ed1ab5d4fdaa3ea6137dd95358f6dd7cca6c4700d611d0cdad48"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build

@@ -1,14 +1,15 @@
 class Sdl2Compat < Formula
   desc "SDL2 compatibility layer that uses SDL3 behind the scenes"
   homepage "https://github.com/libsdl-org/sdl2-compat"
-  url "https://github.com/libsdl-org/sdl2-compat/releases/download/release-2.32.74/sdl2-compat-2.32.74.tar.gz"
-  sha256 "ec68abde77e2e459c8abc4f9587b8976b5d2a657b2bfda2fb3a079b0f8924588"
+  url "https://github.com/libsdl-org/sdl2-compat/releases/download/release-2.32.76/sdl2-compat-2.32.76.tar.gz"
+  sha256 "36494b2094f0db24abdc8881c00ac584dc2e2b610d32cb2ffcd6aeac61eea936"
   license "Zlib"
+  compatibility_version 1
   head "https://github.com/libsdl-org/sdl2-compat.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/sdl2-compat-2.32.74"
-    sha256 cellar: :any, sequoia: "64131fbe71496163869dbfb931f04ff6e9e17b7032ac4c3018f8e99d27e94cad"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/sdl2-compat-2.32.76"
+    sha256 cellar: :any, sequoia: "f933cde4e15e6dd0a2c3f0861e0257a9438dc00d9fd36a895136b0322f337607"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build

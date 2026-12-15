@@ -4,11 +4,12 @@ class Libheif < Formula
   url "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz"
   sha256 "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"
   license "LGPL-3.0-or-later"
+  revision 1
   compatibility_version 1
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/libheif-1.23.7"
-    sha256 cellar: :any, sequoia: "b5cee44fde54188b63269ee4954d6855381b4c382e6b07f1615636778a7f89fc"
+    sha256 cellar: :any, sequoia: "9cb1cbe02b7c37ed872f7c18b8461add9287522d1d1a41bb359b9e3496632977"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build
@@ -24,6 +25,8 @@ class Libheif < Formula
   depends_on "lurepheonix/intel/libtiff"
   depends_on "lurepheonix/intel/webp"
   depends_on "lurepheonix/intel/x265"
+
+  deny_network_access!
 
   def install
     args = %W[

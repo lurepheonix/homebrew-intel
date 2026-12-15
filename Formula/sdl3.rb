@@ -1,8 +1,8 @@
 class Sdl3 < Formula
   desc "Low-level access to audio, keyboard, mouse, joystick, and graphics"
   homepage "https://libsdl.org/"
-  url "https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20.tar.gz"
-  sha256 "f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f"
+  url "https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz"
+  sha256 "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"
   license "Zlib"
   compatibility_version 1
   head "https://github.com/libsdl-org/SDL.git", branch: "main"
@@ -14,8 +14,8 @@ class Sdl3 < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/sdl3-3.4.20"
-    sha256 cellar: :any, sequoia: "d0624ffb2fe1506a62bc695aeb9482ccac4b76be5393300c2260b5dbc88090a6"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/sdl3-3.4.22"
+    sha256 cellar: :any, sequoia: "03a7d3d59bc88bd57c2aeb2a20e3aab3f519867772bc111c7d630d91aa99284f"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build

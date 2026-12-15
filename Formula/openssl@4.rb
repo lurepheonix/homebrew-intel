@@ -1,9 +1,9 @@
 class OpensslAT4 < Formula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.0/openssl-4.1.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/openssl-4.1.0.tar.gz"
-  sha256 "50c17baf54cb008f6ce42d50deb4b28050a1aad711636cabd4b241c7e90cc2fd"
+  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/openssl-4.1.1.tar.gz"
+  sha256 "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -13,8 +13,8 @@ class OpensslAT4 < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/openssl@4-4.1.0"
-    sha256 sequoia: "859544f9bd737e6a257ce3bdf5ebb72849142bd80de2201dfc858d95c546f704"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/openssl@4-4.1.1"
+    sha256 sequoia: "49bdd2b7fa9e23d4467db52e0548a2026aba28be015aa94cf8ef20ff2b6157cc"
   end
 
   depends_on "lurepheonix/intel/ca-certificates" => :no_linkage

@@ -4,7 +4,7 @@ class Libgit2 < Formula
   url "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.7.tar.gz"
   sha256 "1a4fbe7589e814777ae76b64734ad80f4ecad22cd33a22682a2aaea4ae5375e7"
   license "GPL-2.0-only" => { with: "GCC-exception-2.0" }
-  revision 2
+  revision 3
   compatibility_version 1
   head "https://github.com/libgit2/libgit2.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Libgit2 < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/libgit2-1.9.7"
-    sha256 cellar: :any, sequoia: "15e18300ce9e2db737f7e394362d9bbf58746e099497c78ddad7a0b64549f95b"
+    sha256 cellar: :any, sequoia: "3a426d58060c919d931696717a374b4d0c581922d8fa7471a9eed4a33ec75663"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build

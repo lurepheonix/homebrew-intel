@@ -1,15 +1,15 @@
 class Edencommon < Formula
   desc "Shared library for Watchman and Eden projects"
   homepage "https://github.com/facebookexperimental/edencommon"
-  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.11.30.00.tar.gz"
-  sha256 "92aa3168b95c4cdc588c22e5b37f5566e92c77616e38d5047d31b1ba5895c6a2"
+  url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2026.12.14.00.tar.gz"
+  sha256 "e33ab577d896a0b95823bfe3c3e399b0e1dcbb56690adba7605632ca473bf0eb"
   license "MIT"
   compatibility_version 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/edencommon-2026.11.30.00"
-    sha256 cellar: :any, sequoia: "c30605cfff7d050b51f2bbad205e53bfdc357bda52659de2fb81ad61d0ffc36d"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/edencommon-2026.12.14.00"
+    sha256 cellar: :any, sequoia: "a800a06d3034db06b94225cefa285eab027b32f2ce8549ec5d78c137a4b68708"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build

@@ -1,8 +1,8 @@
 class Imagemagick < Formula
   desc "Tools and libraries to manipulate images in select formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-36/ImageMagick-7.1.2-36.7z"
-  sha256 "a954685c1272e629cae8c546338309430851fee0878a7c3d7b9eaa5f6efb495c"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38.tar.xz"
+  sha256 "5e0a1e8bee1cf891e543e79c14e2f5debd44a40fe6badf6ae4471fdb20581038"
   license "ImageMagick"
   compatibility_version 3
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
@@ -14,8 +14,8 @@ class Imagemagick < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/imagemagick-7.1.2-36"
-    sha256 sequoia: "526ca337bae8efbcb96bcb579819b975a6101f0ef549e18f043e5eb61dc8f8c4"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/imagemagick-7.1.2-38"
+    sha256 sequoia: "48d563a93be94b3d41c831e9a6b0ca2e1b9e7993db343fbd89b41699d79201a3"
   end
 
   depends_on "lurepheonix/intel/pkgconf" => :build
@@ -36,6 +36,7 @@ class Imagemagick < Formula
   depends_on "lurepheonix/intel/little-cms2"
   depends_on "lurepheonix/intel/webp"
   depends_on "lurepheonix/intel/xz"
+  depends_on "lurepheonix/intel/zstd"
 
   uses_from_macos "bzip2"
   uses_from_macos "libxml2"
@@ -73,8 +74,8 @@ class Imagemagick < Formula
       "--without-wmf",
       "--without-jxl",
       "--without-openexr",
+      "--without-x",
     ]
-    args << "--without-x" if OS.mac?
 
     system "./configure", *args, *std_configure_args
     system "make", "install"
