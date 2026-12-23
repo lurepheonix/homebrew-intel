@@ -1,19 +1,24 @@
 class Stgit < Formula
   desc "Manage Git commits as a stack of patches"
   homepage "https://stacked-git.github.io"
-  url "https://github.com/stacked-git/stgit/releases/download/v2.7.0/stgit-2.7.0.tar.gz"
-  sha256 "180a60734935e66bab10d524a367e602bfb3b73c8ab720c4bcdd4b2dcb64004d"
+  url "https://github.com/stacked-git/stgit/releases/download/v2.7.1/stgit-2.7.1.tar.gz"
+  sha256 "f793d1bb09f2c4183bcf0380bb2ef8fc4d62fe5a10bf29e440ce4993336a75ef"
   license "GPL-2.0-only"
   head "https://github.com/stacked-git/stgit.git", branch: "master"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/stgit-2.7.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "21935429de8fef68ac70f18cd69a09a38659200bc6323f259a838053a38cec8e"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/stgit-2.7.1"
+    sha256 cellar: :any_skip_relocation, sequoia: "15d6a06d96bd448a4a3c25f83a4be46fc938755795743583162c15033059ebf5"
   end
 
   depends_on "lurepheonix/intel/asciidoc" => :build
   depends_on "lurepheonix/intel/pkgconf" => :build
-  # brew-bottle-farm: external rustup 1.99.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
   depends_on "lurepheonix/intel/xmlto" => :build
@@ -21,9 +26,16 @@ class Stgit < Formula
   uses_from_macos "curl"
   uses_from_macos "git" # needs git >= 2.2.0. Consider using system git on Linux once RHEL 7 ELS ends
 
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
   def install
     ENV["XML_CATALOG_FILES"] = etc/"xml/catalog"
-    system "make", "prefix=#{prefix}", "install-bin", "install-man"
+    system "cargo", "install", *std_cargo_args
+    system "make", "prefix=#{prefix}", "install-man"
     system "make", "prefix=#{prefix}", "-C", "contrib/vim", "install"
     generate_completions_from_executable(bin/"stg", "completion")
   end

@@ -1,16 +1,15 @@
 class Meson < Formula
   desc "Fast and user friendly build system"
   homepage "https://mesonbuild.com/"
-  url "https://github.com/mesonbuild/meson/releases/download/1.12.1/meson-1.12.1.tar.gz"
-  sha256 "ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743"
+  url "https://github.com/mesonbuild/meson/releases/download/1.13.1/meson-1.13.1.tar.gz"
+  sha256 "5d9174368bcbd90902a8283311ac28f8d8a4aca7e0a01a8da4d547917add3cf2"
   license "Apache-2.0"
-  revision 1
   compatibility_version 1
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/meson-1.12.1"
-    sha256 cellar: :any_skip_relocation, sequoia: "d9e3174954157b440bee822827ed36b30424acdd6aadcf836aa501b5be7ce97a"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/meson-1.13.1"
+    sha256 cellar: :any_skip_relocation, sequoia: "31252e2b5458a8c943d25bc6b724fb36a3412cabd6d851d31a20e0f424808b46"
   end
 
   depends_on "lurepheonix/intel/ninja"
@@ -19,6 +18,8 @@ class Meson < Formula
   # depends_on "python@3.15"  # disabled — see patches/README.md
   depends_on "lurepheonix/intel/python@3.15"
   env :std  # passthrough env so the toolchain python/pip are visible (superenv would scrub PATH)
+
+  allow_network_access! :build
 
   def install
     system python3, "-m", "pip", "install", *std_pip_args(build_isolation: true), "."

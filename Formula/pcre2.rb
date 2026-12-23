@@ -1,8 +1,8 @@
 class Pcre2 < Formula
   desc "Perl compatible regular expressions library with a new API"
   homepage "https://www.pcre.org/"
-  url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2"
-  sha256 "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384"
+  url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2"
+  sha256 "7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -12,8 +12,8 @@ class Pcre2 < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/pcre2-10.49"
-    sha256 cellar: :any, sequoia: "7280f9a3ba3f396ca08a54c415fad9d7e22e966467230f259a1b8fd34bb55087"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/pcre2-10.50"
+    sha256 cellar: :any, sequoia: "5568fd3f40c3f81bfef3b0bfa9d011f7e11398db0039da377399fad1d49fa60f"
   end
 
   head do
@@ -51,6 +51,6 @@ class Pcre2 < Formula
   end
 
   test do
-    system bin/"pcre2grep", "regular expression", prefix/"README"
+    system bin/"pcre2grep", "regular expression", prefix/"README.md"
   end
 end

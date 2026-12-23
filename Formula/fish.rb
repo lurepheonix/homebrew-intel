@@ -1,8 +1,8 @@
 class Fish < Formula
   desc "User-friendly command-line shell for UNIX-like operating systems"
   homepage "https://fishshell.com"
-  url "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.tar.xz"
-  sha256 "20998a25f73217ddcc19f499055fd587e9912d1ad6e7109120fbcf2871f0b98c"
+  url "https://github.com/fish-shell/fish-shell/releases/download/4.10.0/fish-4.10.0.tar.xz"
+  sha256 "bb9e3147840f6160f0e45c495981ae78409e699df1f99df81f93f0b408482e98"
   license "GPL-2.0-only"
   compatibility_version 1
   head "https://github.com/fish-shell/fish-shell.git", branch: "master"
@@ -13,12 +13,12 @@ class Fish < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/fish-4.9.3"
-    sha256 cellar: :any, sequoia: "4d2689338fefc54f479215b76cc62a68e1be965252f20fc478759693739943df"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/fish-4.10.0"
+    sha256 sequoia: "4dc081fb1c5fe7a7356f78aa711fe191693bd6fcfb89a59fdbf9504b1e467e41"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build
-  # brew-bottle-farm: external rustup 1.99.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
   # brew-bottle-farm: qualify intra-queue dep to the farm-bottled copy

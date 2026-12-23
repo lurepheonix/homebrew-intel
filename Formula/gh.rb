@@ -1,8 +1,8 @@
 class Gh < Formula
   desc "GitHub command-line tool"
   homepage "https://cli.github.com/"
-  url "https://github.com/cli/cli/archive/refs/tags/v2.107.0.tar.gz"
-  sha256 "ad3c9d7e9c307940753d0c7121563e33e5c1f7d5912f3a6cdba97c2cbce9b2b6"
+  url "https://github.com/cli/cli/archive/refs/tags/v2.108.0.tar.gz"
+  sha256 "930990fcedc2df8f434a0552c84619465bae4934713c04a5dc8286e5027d7b99"
   license "MIT"
   compatibility_version 1
   head "https://github.com/cli/cli.git", branch: "trunk"
@@ -13,8 +13,8 @@ class Gh < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/gh-2.107.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "5e1f9ef4456148f4a48ab6859b1e06a3b317a56e9665ec82a2832d26c1c164d0"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/gh-2.108.0"
+    sha256 cellar: :any_skip_relocation, sequoia: "787016e4f6f11cb619ab9cc391bda9aa387bdc3cdd18ee63d65cd1bc7997f6fd"
   end
 
   # brew-bottle-farm: external go 1.27.4 (build-deps.conf). Requires toolchain go on PATH.

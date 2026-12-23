@@ -1,15 +1,15 @@
 class Pandoc < Formula
   desc "Swiss-army knife of markup format conversion"
   homepage "https://pandoc.org/"
-  url "https://github.com/jgm/pandoc/archive/refs/tags/3.14.tar.gz"
-  sha256 "e4c4292642531b94793c2f5dea38f3b8d5424b2d048818a4d047f8b8320b999a"
+  url "https://github.com/jgm/pandoc/archive/refs/tags/3.15.tar.gz"
+  sha256 "c41e209961b9efa4323996253178e2f649920c780539de7f4625db49c31cbb50"
   license "GPL-2.0-or-later"
-  compatibility_version 10
+  compatibility_version 11
   head "https://github.com/jgm/pandoc.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/pandoc-3.14"
-    sha256 cellar: :any_skip_relocation, sequoia: "e2d328fad27f8c403780d8763028f9f7706c58bcf65a4100773243b185ad3a35"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/pandoc-3.15"
+    sha256 cellar: :any_skip_relocation, sequoia: "9cdec206b6c2338a33377eccccc4429bd173e50b6227073f69618b9ae4499840"
   end
 
   # brew-bottle-farm: external cabal-install 3.18.2.0 (build-deps.conf). Requires toolchain cabal on PATH.
@@ -26,14 +26,19 @@ class Pandoc < Formula
     depends_on "zlib-ng-compat"
   end
 
-  allow_network_access! :build
+  deny_network_access!
+
+  def fetch
+    # Disable bundled zlib
+    inreplace "cabal.project", "flags: +bundled-c-zlib", "flags: -bundled-c-zlib"
+
+    system "cabal", "v2-configure", "--constraint=pandoc +http"
+    system "cabal", "v2-update"
+    system "cabal", "v2-install", "--only-download", *std_cabal_v2_args, "pandoc-cli"
+  end
 
   def install
-    # Workaround to build aeson with GHC 9.14, https://github.com/haskell/aeson/issues/1155
-    args = ["--allow-newer=base,containers,template-haskell", "--constraint=pandoc +http"]
-
-    system "cabal", "v2-update"
-    system "cabal", "v2-install", *args, *std_cabal_v2_args, "pandoc-cli"
+    system "cabal", "v2-install", *std_cabal_v2_args, "pandoc-cli"
     generate_completions_from_executable(bin/"pandoc", "--bash-completion",
                                          shells: [:bash], shell_parameter_format: :none)
     man1.install "pandoc-cli/man/pandoc.1"
