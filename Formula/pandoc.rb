@@ -9,12 +9,12 @@ class Pandoc < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/pandoc-3.15"
-    sha256 cellar: :any_skip_relocation, sequoia: "9cdec206b6c2338a33377eccccc4429bd173e50b6227073f69618b9ae4499840"
+    sha256 cellar: :any_skip_relocation, sequoia: "3f0225e63ca9053604a1b6e675153ac40ac0b8000cb50092bfe10b015491f1e7"
   end
 
   # brew-bottle-farm: external cabal-install 3.18.2.0 (build-deps.conf). Requires toolchain cabal on PATH.
   # depends_on "cabal-install" => :build  # disabled — see patches/README.md
-  # brew-bottle-farm: external ghc 9.14.1 (build-deps.conf). Requires toolchain ghc on PATH.
+  # brew-bottle-farm: external ghc 9.14.2 (build-deps.conf). Requires toolchain ghc on PATH.
   # depends_on "ghc" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain ghc/cabal are visible (superenv would scrub PATH)
   depends_on "lurepheonix/intel/gmp"

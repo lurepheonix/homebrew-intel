@@ -8,12 +8,12 @@ class Starship < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/starship-1.28.1"
-    sha256 cellar: :any_skip_relocation, sequoia: "bc0b0d5fe155dd8514d741ccfb336a6cd64f7904e045a294112b3ab219856f9d"
+    sha256 cellar: :any_skip_relocation, sequoia: "82d4f1c30d89801c4097554f1e1732435c4a384c30ea478ad72caaa53fb04a95"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build
   depends_on "lurepheonix/intel/pkgconf" => :build
-  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.101.0 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
 

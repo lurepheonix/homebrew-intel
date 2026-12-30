@@ -4,19 +4,28 @@ class Eza < Formula
   url "https://github.com/eza-community/eza/archive/refs/tags/v0.23.5.tar.gz"
   sha256 "bbf179f2611c904014431740b559e8055276c12fcf978a7e31c271663548337f"
   license "EUPL-1.2"
+  revision 1
   head "https://github.com/eza-community/eza.git", branch: "main"
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/eza-0.23.5"
-    sha256 cellar: :any, sequoia: "62b22d789c35bd64a177af28464eb36cd33743f9353a12c8e918ea6bb8bca401"
+    sha256 cellar: :any, sequoia: "68a7f938d686b30349685bc9305b2ee0cc7c2d2e4e8e26fa5625588fdd30c4df"
   end
 
   depends_on "lurepheonix/intel/pandoc" => :build
   depends_on "lurepheonix/intel/pkgconf" => :build
-  # brew-bottle-farm: external rustup 1.99.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.101.0 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
   depends_on "lurepheonix/intel/libgit2"
+
+  # Support libgit2 2.0
+  patch do
+    url "https://github.com/eza-community/eza/commit/7925e47bd46598ed71a5d516d8264d0086f3d830.patch?full_index=1"
+    sha256 "7e96fc610b4052edea1a63c962dc1f415c7730b3a943f7c3e17dedb1fe1b7f11"
+    type :unofficial
+    resolves "https://github.com/eza-community/eza/pull/2024"
+  end
 
   deny_network_access!
 
@@ -64,7 +73,7 @@ class Eza < Formula
     assert_equal "--", eza_output.call
 
     require "utils/linkage"
-    library = formula_opt_lib("libgit2")/shared_library("libgit2")
+    library = dep("libgit2").opt_lib/shared_library("libgit2")
     assert Utils.binary_linked_to_library?(bin/"eza", library),
            "No linkage with #{library.basename}! Cargo is likely using a vendored version."
   end

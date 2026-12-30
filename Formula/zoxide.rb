@@ -10,7 +10,7 @@ class Zoxide < Formula
     sha256 cellar: :any_skip_relocation, sequoia: "0d6491bcbf7506ed3d16094d25961efccd18207514a5fc0222632a030fba1ee0"
   end
 
-  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.101.0 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
 

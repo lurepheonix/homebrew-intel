@@ -16,9 +16,9 @@
 class Ruby < Formula
   desc "Farm shim-keg: stable cellar path for the external ruby slot"
   homepage "https://github.com/<user>/brew-bottle-farm"
-  url "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.9.tar.gz"
-  sha256 "c35350682ff050b79702d57ade4516e7336063f510155d19fb2fb5b3f3909511"
-  version "4.0.9"
+  url "https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz"
+  sha256 "26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3"
+  version "4.1.0"
   # Never link into HOMEBREW_PREFIX and never shadow core ruby: this keg exists
   # only so `depends_on "lurepheonix/intel/ruby"` resolves; the shim does the work.
   keg_only "farm shim-keg for the external ruby slot (see build-deps.conf)"
@@ -36,6 +36,6 @@ class Ruby < Formula
   end
 
   test do
-    assert_match "4.0.9", shell_output("#{bin}/ruby --version")
+    assert_match "4.1.0", shell_output("#{bin}/ruby --version")
   end
 end

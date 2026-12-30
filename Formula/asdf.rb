@@ -1,8 +1,8 @@
 class Asdf < Formula
   desc "Extendable version manager with support for Ruby, Node.js, Erlang & more"
   homepage "https://asdf-vm.com/"
-  url "https://github.com/asdf-vm/asdf/archive/refs/tags/v0.20.2.tar.gz"
-  sha256 "29f5b702f532f345270e2f7bb8b01ea07dbc6892e34ec8c97a180002794684e3"
+  url "https://github.com/asdf-vm/asdf/archive/refs/tags/v0.20.3.tar.gz"
+  sha256 "acb63c6caacff74d6047b3baf3ebdd6b7678922ffc39d2f7bb51a67d04f289fa"
   license "MIT"
   head "https://github.com/asdf-vm/asdf.git", branch: "master"
 
@@ -12,11 +12,11 @@ class Asdf < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/asdf-0.20.2"
-    sha256 cellar: :any_skip_relocation, sequoia: "020f8bc8a0e7500f934565d914376366d942983a5190b0bddc0ff92d99158168"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/asdf-0.20.3"
+    sha256 cellar: :any_skip_relocation, sequoia: "4782e00d93615bfd57d8e622f94891384fb3ee334b046d8e45c8addf594a1e34"
   end
 
-  # brew-bottle-farm: external go 1.27.3 (build-deps.conf). Requires toolchain go on PATH.
+  # brew-bottle-farm: external go 1.27.4 (build-deps.conf). Requires toolchain go on PATH.
   # depends_on "go" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain go is visible (superenv would scrub PATH)
 

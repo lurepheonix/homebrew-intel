@@ -22,7 +22,7 @@ class Watchman < Formula
   depends_on "lurepheonix/intel/openssl@4" => :build
   depends_on "lurepheonix/intel/pkgconf" => :build
   depends_on "lurepheonix/intel/python-setuptools" => :build
-  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.101.0 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
   depends_on "lurepheonix/intel/edencommon"

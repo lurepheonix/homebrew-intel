@@ -16,7 +16,7 @@ class Dust < Formula
     sha256 cellar: :any_skip_relocation, sequoia: "2a2a8659eed8b3f06c1e262a57b96f53b26f4457f8772c32da836c93d2bfb567"
   end
 
-  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.101.0 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
 

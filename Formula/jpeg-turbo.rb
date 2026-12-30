@@ -18,7 +18,7 @@ class JpegTurbo < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/jpeg-turbo-3.2.2"
-    sha256 cellar: :any, sequoia: "904fb45a0529945f88862b4a302695f2b943a282cf92c9c4d8236ba71c86e9ad"
+    sha256 cellar: :any, sequoia: "51f53658960fb57c44550ac9caf7243f91a4ecd474d3c0e9795b0f11cee42210"
   end
 
   depends_on "lurepheonix/intel/cmake" => :build

@@ -1,8 +1,8 @@
 class Libsodium < Formula
   desc "NaCl networking and cryptography library"
   homepage "https://libsodium.org/"
-  url "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz"
-  sha256 "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349"
+  url "https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz"
+  sha256 "7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4"
   license "ISC"
   compatibility_version 1
 
@@ -12,8 +12,8 @@ class Libsodium < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/libsodium-1.0.22"
-    sha256 cellar: :any, sequoia: "d1cf7b1d57cbdb0d9ebe86d97e466c88db93684f89b156dfbe3410c2bdfe3fad"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/libsodium-1.0.23"
+    sha256 cellar: :any, sequoia: "a476f3728da339cb251519158f38fcd7d1b48310952f215489ba9a89d2a357f0"
   end
 
   head do
@@ -23,6 +23,8 @@ class Libsodium < Formula
     depends_on "lurepheonix/intel/automake" => :build
     depends_on "lurepheonix/intel/libtool" => :build
   end
+
+  deny_network_access!
 
   def install
     # Allow type conversion between vectors on Arm Linux

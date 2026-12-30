@@ -1,8 +1,8 @@
 class Imagemagick < Formula
   desc "Tools and libraries to manipulate images in select formats"
   homepage "https://imagemagick.org"
-  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38.tar.xz"
-  sha256 "5e0a1e8bee1cf891e543e79c14e2f5debd44a40fe6badf6ae4471fdb20581038"
+  url "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39.tar.xz"
+  sha256 "d768bbb8f7ff49a9c02fdeae4e04e5497073c4b81ade2c1101044701b32f9c77"
   license "ImageMagick"
   compatibility_version 3
   head "https://github.com/ImageMagick/ImageMagick.git", branch: "main"
@@ -14,8 +14,8 @@ class Imagemagick < Formula
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/imagemagick-7.1.2-38"
-    sha256 sequoia: "48d563a93be94b3d41c831e9a6b0ca2e1b9e7993db343fbd89b41699d79201a3"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/imagemagick-7.1.2-39"
+    sha256 sequoia: "0367eeac865590b6934d8a5e3a60ee416831880fed90d116affede8bd1466eda"
   end
 
   depends_on "lurepheonix/intel/pkgconf" => :build

@@ -14,7 +14,7 @@ class Gh < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/gh-2.108.0"
-    sha256 cellar: :any_skip_relocation, sequoia: "787016e4f6f11cb619ab9cc391bda9aa387bdc3cdd18ee63d65cd1bc7997f6fd"
+    sha256 cellar: :any_skip_relocation, sequoia: "f506f4b98e3276591a17deb0ce5757c3ba9004daacf1978109d0009d9a418f5d"
   end
 
   # brew-bottle-farm: external go 1.27.4 (build-deps.conf). Requires toolchain go on PATH.

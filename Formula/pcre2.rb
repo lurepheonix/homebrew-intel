@@ -13,7 +13,7 @@ class Pcre2 < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/pcre2-10.50"
-    sha256 cellar: :any, sequoia: "5568fd3f40c3f81bfef3b0bfa9d011f7e11398db0039da377399fad1d49fa60f"
+    sha256 cellar: :any, sequoia: "60b83527f7a50b682c3bc9b0ebb740e56ac4770c9a202d3ec339a378eeb6b98e"
   end
 
   head do

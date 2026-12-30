@@ -13,12 +13,12 @@ class Stgit < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/stgit-2.7.1"
-    sha256 cellar: :any_skip_relocation, sequoia: "15d6a06d96bd448a4a3c25f83a4be46fc938755795743583162c15033059ebf5"
+    sha256 cellar: :any_skip_relocation, sequoia: "0287efd69e937ac4302f410818e3e3a37e717922f09258203d7a986cc2d0fcd5"
   end
 
   depends_on "lurepheonix/intel/asciidoc" => :build
   depends_on "lurepheonix/intel/pkgconf" => :build
-  # brew-bottle-farm: external rustup 1.100.1 (build-deps.conf). Requires $CARGO_HOME on PATH.
+  # brew-bottle-farm: external rustup 1.101.0 (build-deps.conf). Requires $CARGO_HOME on PATH.
   # depends_on "rust" => :build  # disabled — see patches/README.md
   env :std  # passthrough env so toolchain cargo is visible (superenv would scrub PATH)
   depends_on "lurepheonix/intel/xmlto" => :build

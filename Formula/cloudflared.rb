@@ -8,7 +8,7 @@ class Cloudflared < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/cloudflared-2026.12.2"
-    sha256 cellar: :any_skip_relocation, sequoia: "0ea28883f58e4540d0367f5398a78e78a8887fb003cd9784cab51d80ddc46388"
+    sha256 cellar: :any_skip_relocation, sequoia: "47ed2c3469e9a3070f347afc64fcdee2e8a6a0d4ecc3de67ad0ed86836db99ee"
   end
 
   # brew-bottle-farm: external go 1.27.4 (build-deps.conf). Requires toolchain go on PATH.

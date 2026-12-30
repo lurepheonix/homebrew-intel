@@ -19,7 +19,7 @@ class Cmake < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/cmake-4.5.2"
-    sha256 cellar: :any_skip_relocation, sequoia: "6ee1abe264ad460d848d0dd50365d94c2500d9957436621d893efb1fb3088152"
+    sha256 cellar: :any_skip_relocation, sequoia: "0a64ba7a08e547dfac227001ebc871276fae056bc88b3987355e87165749cce1"
   end
 
   uses_from_macos "ncurses"

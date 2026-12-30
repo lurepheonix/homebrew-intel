@@ -20,9 +20,9 @@
 class Swift < Formula
   desc "Farm shim-keg: stable cellar path for the external swift slot"
   homepage "https://github.com/<user>/brew-bottle-farm"
-  url "https://download.swift.org/swift-6.4.1-release/xcode/swift-6.4.1-RELEASE/swift-6.4.1-RELEASE-osx.pkg"
-  sha256 "c34e7e5fb0be4bcd61decfd40db1766434d8952d68e37aed90bcff4e8547951c"
-  version "6.4.1"
+  url "https://download.swift.org/swift-6.4.4-release/xcode/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-osx.pkg"
+  sha256 "8ecb914aee986ea04776d845a1c9409293ff125e212945763bb6890756c005e1"
+  version "6.4.4"
   # Never link into HOMEBREW_PREFIX and never shadow anything: this keg exists
   # only so `depends_on "lurepheonix/intel/swift"` resolves; the toolchain does the work.
   keg_only "farm shim-keg for the external swift slot (see build-deps.conf)"

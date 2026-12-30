@@ -10,7 +10,7 @@ class Docutils < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/docutils-0.23.2"
-    sha256 cellar: :any_skip_relocation, sequoia: "fea5d146b9633ffbbdae5a5d207dde4f93f52f70718cc235ef182c53a5be2743"
+    sha256 cellar: :any_skip_relocation, sequoia: "58e187d48ef7561eaf6a3d6dbb5356366ba193b6c450b7be371ac3c815600e0a"
   end
 
   # brew-bottle-farm: core python unpourable on Tier-3 guests; use the farm

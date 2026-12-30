@@ -9,7 +9,7 @@ class Meson < Formula
 
   bottle do
     root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/meson-1.13.1"
-    sha256 cellar: :any_skip_relocation, sequoia: "31252e2b5458a8c943d25bc6b724fb36a3412cabd6d851d31a20e0f424808b46"
+    sha256 cellar: :any_skip_relocation, sequoia: "bb2dd8c0d2e49736d761017ecf545c89b0e1c414c43a0d1751c24bf30f63d063"
   end
 
   depends_on "lurepheonix/intel/ninja"

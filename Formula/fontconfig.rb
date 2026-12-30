@@ -1,8 +1,10 @@
 class Fontconfig < Formula
   desc "XML-based font configuration API for X Windows"
-  homepage "https://wiki.freedesktop.org/www/Software/fontconfig/"
-  url "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.4/fontconfig-2.18.4.tar.gz"
-  sha256 "cecf4125622ed674d5630b6deaeff43e3695afe197bdcc560363a1820d858112"
+  # Use the release tarball, as the checksum of the auto-generated archive is not stable
+  # ref: https://gitlab.freedesktop.org/freedesktop/freedesktop/-/work_items/4985
+  homepage "https://wiki.freedesktop.org/Software/fontconfig/"
+  url "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.19.0/fontconfig-2.19.0.tar.xz"
+  sha256 "726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227"
   license all_of: [
     "HPND-sell-variant",
     "Unicode-3.0",        # fc-case/CaseFolding.txt
@@ -14,13 +16,13 @@ class Fontconfig < Formula
   head "https://gitlab.freedesktop.org/fontconfig/fontconfig.git", branch: "main"
 
   livecheck do
-    url :stable
+    url :head
     regex(/v?(\d+\.\d+\.(?:\d|[0-8]\d+))/i)
   end
 
   bottle do
-    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/fontconfig-2.18.4"
-    sha256 sequoia: "9d66a3e052c62e429110539f8b051e48ddc162a034bdce85714edfa57fba6841"
+    root_url "https://github.com/lurepheonix/homebrew-intel/releases/download/fontconfig-2.19.0"
+    sha256 sequoia: "4039bc84652132d71413ad55720c1af25bebe1e17a0e3fda5efac8de63874f56"
   end
 
   depends_on "lurepheonix/intel/gettext" => :build
@@ -78,7 +80,9 @@ class Fontconfig < Formula
   end
 
   post_install_steps do
-    run "fc-cache", args: ["--force", "--really-force", "--verbose"], base: :bin
+    # Clear the caches instead of using `--force`, which adds a two second sleep
+    remove "cache/fontconfig/*.cache-*", base: :var
+    run "fc-cache", args: ["--verbose"], base: :bin
   end
 
   test do
